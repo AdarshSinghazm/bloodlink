@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bloodlink-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: SEED_DEMO, value: "false" }
+      - { key: AUTO_VERIFY_HOSPITALS, value: "false" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: MONGODB_URI, sync: false }
+      - { key: CLIENT_ORIGIN, sync: false }
+      - { key: SMTP_URL, sync: false }
+      - { key: MAIL_FROM, sync: false }
